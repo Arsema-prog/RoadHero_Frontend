@@ -1,14 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'core/theme/app_theme.dart';
-import 'routes/app_routes.dart';
+import 'features/auth/Presentation/pages/onboarding_screen.dart';
 
-void main() {
-  WidgetsFlutterBinding.ensureInitialized();
-  // Ensure that google fonts can be rendered or cached 
-  GoogleFonts.config.allowRuntimeFetching = true;
-  runApp(const RoadHeroApp());
-}
+void main() => runApp(const RoadHeroApp());
 
 class RoadHeroApp extends StatelessWidget {
   const RoadHeroApp({super.key});
@@ -18,9 +11,8 @@ class RoadHeroApp extends StatelessWidget {
     return MaterialApp(
       title: 'RoadHero',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.lightTheme,
-      initialRoute: AppRoutes.splash,
-      routes: AppRoutes.routes,
+      theme: ThemeData(scaffoldBackgroundColor: Colors.white, useMaterial3: true),
+      home: OnboardingScreen(), 
     );
   }
 }
